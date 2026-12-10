@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each nonnegative integer $n$, define\n$$a(n)=1+\\sum_{m=1}^{n}\\prod_{k=1}^{m}\\left\\lfloor\\frac{n}{k}\\right\\rfloor.$$",
+      "id": "sequence-definition",
+      "lean_fragment": "def HannaA075885.a (n : ℕ) : ℕ :=\n  1 + ∑ m ∈ Finset.Icc 1 n, ∏ k ∈ Finset.Icc 1 m, n / k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=0$ with $a(0)=1$ by the empty-sum convention. All denominators $k$ in the floor products are positive integers.",
+      "id": "index-and-floor-conventions",
+      "lean_fragment": "def HannaA075885.a (n : ℕ) : ℕ :=\n  1 + ∑ m ∈ Finset.Icc 1 n, ∏ k ∈ Finset.Icc 1 m, n / k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that there exists a real number $L>0$ for which the logarithmic series converges and\n$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$",
+      "id": "positive-witness-and-log-series",
+      "lean_fragment": "noncomputable def HannaA075885.logSummand (j : ℕ) : ℝ :=\n  Real.log ((j : ℝ) + 1) / (((j : ℝ) + 1) * ((j : ℝ) + 2))\n\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, 0 < L ∧\n    HasSum (fun j : ℕ => HannaA075885.logSummand j) (Real.log L) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$\nThe limit is taken over positive integers $n$, and $\\log$ denotes the natural logarithm.",
+      "id": "positive-index-root-limit",
+      "lean_fragment": "    Filter.Tendsto\n      (fun n : ℕ => (HannaA075885.a (n + 1) : ℝ) ^ (1 / ((n : ℝ) + 1)))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b972dbc6fa47a1a5f5a3acb494b16ad38536c385",
+  "reading": {
+    "en": {
+      "contribution": "The target defines the sequence on the naturals and expresses the logarithmic series and the root limit over positive integers as one assertion.",
+      "credit": "Paul D. Hanna authored OEIS A075885, dated 16 October 2002. The pinned TrureTuring result supplies the prior formal proof. Literature priority remains unverified.",
+      "motivation": "Hanna compares the floor-product sum with the exponential series. The conjecture specifies the exact exponential growth base using a convergent logarithmic series.",
+      "statement": "For each nonnegative integer $n$, define\n$$a(n)=1+\\sum_{m=1}^{n}\\prod_{k=1}^{m}\\left\\lfloor\\frac{n}{k}\\right\\rfloor.$$\nProve that there exists a real number $L>0$ for which the logarithmic series converges and\n$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$\nThe limit is taken over positive integers $n$, and $\\log$ denotes the natural logarithm.",
+      "title": "Hanna’s floor-product sum root-limit conjecture (OEIS A075885)"
+    },
+    "zh": {
+      "contribution": "目标在自然数上定义数列，把对数级数的精确和与沿正整数的根值极限放在同一个命题中。",
+      "credit": "Paul D. Hanna 是 OEIS A075885 条目作者，条目日期为 2002 年 10 月 16 日。固定 TrureTuring 声明提供已有形式化证明，文献优先权尚未核实。",
+      "motivation": "Hanna 将取整前缀乘积之和与指数级数比较。该猜想用一个收敛的对数级数指定数列的精确指数增长底数。",
+      "statement": "对每个非负整数 $n$，定义\n$$a(n)=1+\\sum_{m=1}^{n}\\prod_{k=1}^{m}\\left\\lfloor\\frac{n}{k}\\right\\rfloor.$$\n证明存在实数 $L>0$，使得下述对数级数收敛且\n$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$\n极限沿正整数 $n$ 取值，$\\log$ 表示自然对数。",
+      "title": "Hanna 的取整前缀乘积和根值极限猜想（OEIS A075885）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-105817-A939-HannaA075885FloorProductRootLimit",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the outer sum is empty and a(0) = 1. The first log summand is log 1 / 2 and the first root exponent is 1.",
+    "correspondence": {
+      "conclusion": "A single positive real L exists, its natural logarithm is the sum of the displayed convergent series, and the roots over positive integers tend to L.",
+      "correspondence": "Both finite intervals preserve their endpoints. Successor covers the positive indices, and the real casts give the intended logarithm and reciprocal exponent.",
+      "definitions": "HannaA075885.a uses inclusive finite intervals and natural division for the floors. HannaA075885.logSummand indexes the positive series by successor.",
+      "hypotheses": "The sequence index is natural, the product denominators are positive, and the root is taken over positive integers. The target has no added assumptions.",
+      "reviewer": "site-review-BxbDQAubkWE2EC_XZLX9koDqEAbXpKZWNebkcvzt6jU",
+      "scope": "The sole conjecture in the supplied entry is the root limit specified by the log series. The decimals and Lüroth wording identify the base. The archive follow-ups have separate scope.",
+      "source_statement": "OEIS A075885 COMMENTS first entry gives the root-limit conjecture. FORMULA and OFFSET give the prefix-product sequence and its zero-based domain."
+    },
+    "dependencies": "The frozen target imports Mathlib for arithmetic, finite sums and products and real analysis. The proof cites the fixed TrureTuring theorem with the same unfolded claim.",
+    "domains": "The sequence and finite indices are natural numbers. The summands, powered values and shared witness are real. Both infinite index domains use the positive integers.",
+    "nonvacuity": "The leading constant makes the sequence positive. Both positive index families are unbounded and the witness must meet two actual convergence assertions.",
+    "preparer": "site-publication-b972dbc6fa47a1a5f5a3acb494b16ad38536c385",
+    "reviewer": "site-review-BxbDQAubkWE2EC_XZLX9koDqEAbXpKZWNebkcvzt6jU",
+    "source_sha256": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3",
+    "target_digest": "122c4d2bbabdec00976b3c25c2e316cf5889656f9399cf7f3b0a843517c9eaef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A075885, revision 28 as recorded in the TrureTuring archive, COMMENTS, first entry (“Conjecture: limit a(n)^(1/n) = L”), and FORMULA. OFFSET and AUTHOR give the indexing and the entry date (16 October 2002).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna authored OEIS A075885. The fixed TrureTuring theorem D5.S3.ArithSums.HannaA075885FloorGrowth.result establishes the positive root limit together with convergence and the value of the exact logarithmic series. The archived literature screen leaves completeness and priority unverified.",
+    "revision": "b972dbc6fa47a1a5f5a3acb494b16ad38536c385",
+    "sha256": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3"
+  },
+  "source_digest": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3",
+  "sources": {
+    "README.md": {
+      "sha256": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Filter Topology\n\ndef HannaA075885.a (n : ℕ) : ℕ :=\n  1 + ∑ m ∈ Finset.Icc 1 n, ∏ k ∈ Finset.Icc 1 m, n / k\n\nnoncomputable def HannaA075885.logSummand (j : ℕ) : ℝ :=\n  Real.log ((j : ℝ) + 1) / (((j : ℝ) + 1) * ((j : ℝ) + 2))\n\ndef wishpool_target_prop : Prop :=\n  ∃ L : ℝ, 0 < L ∧\n    HasSum (fun j : ℕ => HannaA075885.logSummand j) (Real.log L) ∧\n    Filter.Tendsto\n      (fun n : ℕ => (HannaA075885.a (n + 1) : ℝ) ^ (1 / ((n : ℝ) + 1)))\n      Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "122c4d2bbabdec00976b3c25c2e316cf5889656f9399cf7f3b0a843517c9eaef"
+  },
+  "target_id": "proposition"
+}

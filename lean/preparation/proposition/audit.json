@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the outer interval is empty and its sum is zero. At index one there is one factor, 1 / 1.",
+      "clause": "sequence-definition",
+      "conclusion": "The value is the leading 1 plus the sum of the specified floor-prefix products at that same n.",
+      "definitions": "For positive natural k, natural division n / k is the floor of the nonnegative quotient. Both inclusive intervals match the source bounds.",
+      "dependencies": "Mathlib provides natural arithmetic and finite sums and products over Finset.Icc. The definition has no dependency on the prior proof.",
+      "hypotheses": "The natural index n may be zero. The condition on k follows from the inner interval bounds and requires no additional premise.",
+      "nonvacuity": "The definition has a value at every natural index. At index one it yields a(1) = 2, consistent with the source data.",
+      "quantifiers": "A natural-number sequence value is defined for every natural n. Both finite indices run through their inclusive positive ranges.",
+      "scope_and_credit": "The sequence is from Hanna’s FORMULA and OFFSET in A075885. The fixed TrureTuring module defines the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-index formula has no actual prefix-product factors. At n = 1 the only product denominator is k = 1.",
+      "clause": "index-and-floor-conventions",
+      "conclusion": "The boundary value a(0) = 1 agrees with the initial data and division by zero cannot occur in a factor.",
+      "definitions": "Finset.Icc 1 0 is empty and an empty natural sum is zero. A positive natural denominator gives the intended floor quotient.",
+      "dependencies": "The empty sum and inclusive interval bounds come from Mathlib and the defining expression in the frozen target.",
+      "hypotheses": "The sequence has no positive-index precondition. Each floor denominator is positive by the lower bound on its product index.",
+      "nonvacuity": "The constant 1 survives the empty sum. At positive n the product for m = 1 uses a positive denominator and gives an actual term.",
+      "quantifiers": "The zero case concerns the sequence domain. Every denominator k in an actual prefix product satisfies 1 ≤ k ≤ m.",
+      "scope_and_credit": "Hanna’s OFFSET, first data term and FORMULA justify the zero case and the positive denominator convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index i = 0 gives the source term log 1 / 2, which is zero. No source series term at j = 0 occurs.",
+      "clause": "positive-witness-and-log-series",
+      "conclusion": "HasSum proves convergence to Real.log L. This states the exact value of the infinite sum with the same L used in the root limit.",
+      "definitions": "The source index j ≥ 1 is represented by i+1 for i natural. The real denominator j(j+1) is then (i+1)(i+2).",
+      "dependencies": "The target relies on Mathlib Real.log and HasSum. The pinned TrureTuring result establishes this obligation.",
+      "hypotheses": "Convergence of the series is an obligation. The natural logarithm is used at the positive witness and positive series indices.",
+      "nonvacuity": "All positive series indices are included once. HasSum imposes actual convergence, while the strict inequality constrains the shared witness.",
+      "quantifiers": "There exists one real L > 0 for both the convergent logarithmic series and the claimed positive-index root limit.",
+      "scope_and_credit": "The first Hanna comment specifies the exact logarithmic series. Its decimal values and Lüroth phrase identify the constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first root is a(1) to the first power. The zero sequence value is defined, and the successor parametrization starts at one.",
+      "clause": "positive-index-root-limit",
+      "conclusion": "The real roots tend to the same positive L whose logarithm is the indicated series sum. The candidate proves the target itself.",
+      "definitions": "The base a(n+1) is coerced to the reals and the exponent is the real reciprocal of the same positive index.",
+      "dependencies": "Mathlib supplies real powers and the atTop and neighborhood filters. The fixed upstream result proves the full limit conjunct.",
+      "hypotheses": "The root is taken only at positive indices. The leading 1 makes the sequence values positive on the entire natural domain.",
+      "nonvacuity": "The positive-index tail is unbounded, and the assertion requires eventual proximity of actual real root values to L.",
+      "quantifiers": "The natural parameter n enumerates all positive root indices as n+1. The atTop filter carries the limit over this unbounded domain.",
+      "scope_and_credit": "Hanna’s first conjecture concerns the root limit. The archive’s normalized ratio, plateau and neighboring conjectures have separate scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5c5bd9c0e4964a598fd37e26bcf203029f4632fcf4f8da4aa69f26508c556f8e",
+  "repository": "lean4human/L4H-20261210-105817-A939-HannaA075885FloorProductRootLimit",
+  "reviewer_operation": "site-review-BxbDQAubkWE2EC_XZLX9koDqEAbXpKZWNebkcvzt6jU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete supplied A075885 entry against the frozen target and the decoded text in both languages. FORMULA, OFFSET and DATA give the inclusive prefix-product sum and its zero value. The first COMMENTS entry is the sole conjecture and specifies one positive real base, its exact convergent logarithmic series, and the root limit over the positive indices. The decimals and Lüroth phrase identify the base. The more precise asymptotics and weighted variants listed in the later archive have separate source coordinates.",
+  "source_digest": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3",
+  "target_id": "proposition"
+}
