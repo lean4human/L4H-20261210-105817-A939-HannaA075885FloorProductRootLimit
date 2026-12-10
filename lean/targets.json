@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-105817-A939-HannaA075885FloorProductRootLimit",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonnegative integer $n$, define\n$$a(n)=1+\\sum_{m=1}^{n}\\prod_{k=1}^{m}\\left\\lfloor\\frac{n}{k}\\right\\rfloor.$$\nProve that there exists a real number $L>0$ for which the logarithmic series converges and\n$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$\nThe limit is taken over positive integers $n$, and $\\log$ denotes the natural logarithm.",
+          "title": "Hanna’s floor-product sum root-limit conjecture (OEIS A075885)",
+          "value": "This identifies the exponential growth rate of the floor-product analogue of the exponential series through an exact, convergent logarithmic series. The OEIS entry gives the approximate limiting base 2.200161058099… and identifies it with the geometric mean of Lüroth expansions."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $n$，定义\n$$a(n)=1+\\sum_{m=1}^{n}\\prod_{k=1}^{m}\\left\\lfloor\\frac{n}{k}\\right\\rfloor.$$\n证明存在实数 $L>0$，使得下述对数级数收敛且\n$$\\log L=\\sum_{j=1}^{\\infty}\\frac{\\log j}{j(j+1)},\\qquad\n\\lim_{n\\to\\infty}a(n)^{1/n}=L.$$\n极限沿正整数 $n$ 取值，$\\log$ 表示自然对数。",
+          "title": "Hanna 的取整前缀乘积和根值极限猜想（OEIS A075885）",
+          "value": "该猜想通过精确的收敛对数级数确定指数级数的取整乘积类比数列的指数增长率。OEIS 条目给出的极限底数约为 2.200161058099…，并将其与 Lüroth 展开的几何平均数相联系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A075885, revision 28 as recorded in the TrureTuring archive, COMMENTS, first entry (“Conjecture: limit a(n)^(1/n) = L”), and FORMULA. OFFSET and AUTHOR give the indexing and the entry date (16 October 2002).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna authored OEIS A075885. The fixed TrureTuring theorem D5.S3.ArithSums.HannaA075885FloorGrowth.result establishes the positive root limit together with convergence and the value of the exact logarithmic series. The archived literature screen leaves completeness and priority unverified.",
+        "revision": "b972dbc6fa47a1a5f5a3acb494b16ad38536c385",
+        "sha256": "1df396645d9a814e078b9b15633bfec0551c9b8646211286568db2f266c231d3"
+      },
+      "state": "preparing",
+      "target_digest": "122c4d2bbabdec00976b3c25c2e316cf5889656f9399cf7f3b0a843517c9eaef"
+    }
+  }
 }
